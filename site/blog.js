@@ -47,11 +47,11 @@
       date: cleanText(post.date),
       category: cleanText(post.category),
       excerpt: cleanText(post.excerpt),
+      pathLabel: cleanText(post.pathLabel),
       tags: Array.isArray(post.tags) ? post.tags.map(cleanText).filter(Boolean) : [],
       url: articleUrl(post.url),
     }))
-    .filter(post => post.title && post.category && post.url && /^\d{4}-\d{2}-\d{2}$/.test(post.date))
-    .sort((a, b) => b.date.localeCompare(a.date));
+    .filter(post => post.title && post.category && post.url && /^\d{4}-\d{2}-\d{2}$/.test(post.date));
 
   const categories = [...new Set([
     ...data.categories.map(cleanText).filter(Boolean),
@@ -97,26 +97,16 @@
 
   const categoryButtons = [];
   const seriesPosts = posts.filter(post => post.category === 'Agent');
-  const readingPath = [
-    ['agent-loop', 'Loop'], ['function-calling', 'Function Calling'],
-    ['context-engineering', 'Context'], ['agent-memory', 'Memory'], ['agent-sandbox', 'Sandbox'],
-  ];
   const seriesCard = document.getElementById('agent-series');
   const pathList = document.getElementById('series-path');
-  let hasPathSteps = false;
-  for (const [slug, label] of readingPath) {
-    const url = new URL('./posts/' + slug + '.html', location.href).href;
-    const post = seriesPosts.find(item => item.url === url);
-    if (!post) continue;
-    const step = element('a', 'path-step', label);
+  seriesPosts.forEach((post, index) => {
+    const step = element('a', 'path-step', post.pathLabel || post.title);
     step.href = post.url;
     step.title = post.title;
-    if (hasPathSteps) pathList.append(element('span', 'path-arrow', '›'));
+    if (index > 0) pathList.append(element('span', 'path-arrow', '›'));
     pathList.append(step);
-    hasPathSteps = true;
-  }
-  pathList.hidden = !hasPathSteps;
-  const seriesStart = seriesPosts.find(post => post.url === articleUrl(data.agentSeriesStart));
+  });
+  const seriesStart = seriesPosts[0];
   if (seriesStart) {
     document.getElementById('series-count').textContent = 'SERIES · ' + seriesPosts.length + ' 篇';
     document.getElementById('series-start').href = seriesStart.url;

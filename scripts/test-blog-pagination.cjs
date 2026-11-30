@@ -20,14 +20,13 @@ const server = http.createServer(async (req, res) => {
 });
 
 function fixture(count) {
-  const agentUrls = { 1: './posts/agent-loop.html', 3: './posts/chatbot-to-agent.html' };
-  return { agentSeriesStart: './posts/chatbot-to-agent.html', categories: ['Agent', '学习', '空分类'], posts: Array.from({ length: count }, (_, i) => ({
+  return { categories: ['Agent', '学习', '空分类'], posts: Array.from({ length: count }, (_, i) => ({
     title: `测试文章 ${i + 1}`,
     date: new Date(Date.UTC(2026, 0, i + 1)).toISOString().slice(0, 10),
     category: i % 2 ? 'Agent' : '学习',
     tags: [i % 3 ? '笔记' : '工具'],
-    url: agentUrls[i] || `./posts/test-${i + 1}.html`,
-  })) };
+    url: `./posts/test-${i + 1}.html`,
+  })).reverse() };
 }
 
 (async () => {
@@ -89,8 +88,11 @@ function fixture(count) {
     assert.ok(await card.isHidden());
     await category(seriesPage, 'Agent');
     assert.ok(await card.isVisible());
-    assert.match(await card.locator('#series-start').getAttribute('href'), /chatbot-to-agent\.html$/);
-    assert.match(await card.locator('#series-path a').first().getAttribute('href'), /agent-loop\.html$/);
+    const paths = page => page.locator('#series-path a').evaluateAll(links => links.map(link => link.href));
+    const listed = page => page.locator('#article-list h3 a').evaluateAll(links => links.map(link => link.href));
+    const seriesLinks = await paths(seriesPage);
+    assert.deepEqual(seriesLinks, await listed(seriesPage));
+    assert.equal(await card.locator('#series-start').getAttribute('href'), seriesLinks[0]);
     await seriesPage.reload();
     assert.ok(await card.isVisible());
     await category(seriesPage, '学习');

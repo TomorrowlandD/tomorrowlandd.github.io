@@ -22,12 +22,20 @@ PREVIEW = ROOT / "preview"
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
-AGENT_READING_ORDER = (
-    "chatbot-to-agent", "agent-loop", "function-calling",
-    "context-engineering", "agent-memory", "agent-todo",
-    "agent-modes", "agent-sandbox", "agent-hooks",
-    "subagent-intro", "agent-teams", "git-worktree",
-)
+AGENT_READING_ORDER = {
+    "chatbot-to-agent": "从 Chatbot 到 Agent",
+    "agent-loop": "Agent Loop",
+    "function-calling": "Function Calling",
+    "context-engineering": "Context Engineering",
+    "agent-memory": "Memory",
+    "agent-todo": "TODO",
+    "agent-modes": "Plan / Default / Auto",
+    "agent-sandbox": "Sandbox",
+    "agent-hooks": "Hooks",
+    "subagent-intro": "SubAgent",
+    "agent-teams": "Agent Teams",
+    "git-worktree": "Git Worktree",
+}
 
 
 def fail(path: Path, message: str) -> ValueError:
@@ -181,11 +189,17 @@ def build(preview_posts: int = 0, preview: bool = False) -> None:
             navigation[post["slug"]] = article_navigation(previous, following)
 
     index = []
-    for post in posts:
+    # Replace only Agent slots in the date-sorted feed with the series reading order.
+    series = iter(agent_posts)
+    for item in posts:
+        post = next(series) if item["category"] == "Agent" else item
         page, excerpt = render_post(post, navigation[post["slug"]])
         (output / "posts" / f"{post['slug']}.html").write_text(page, encoding="utf-8")
-        index.append({key: post[key] for key in ("title", "date", "category", "tags")}
-                     | {"url": f"./posts/{post['slug']}.html", "excerpt": excerpt})
+        entry = {key: post[key] for key in ("title", "date", "category", "tags")}
+        entry.update(url=f"./posts/{post['slug']}.html", excerpt=excerpt)
+        if post["category"] == "Agent":
+            entry["pathLabel"] = AGENT_READING_ORDER.get(post["slug"], post["title"])
+        index.append(entry)
     categories = ["Agent", *(post["category"] for post in index if post["category"] != "Agent")]
     data = json.dumps({
         "categories": list(dict.fromkeys(categories)),
