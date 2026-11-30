@@ -25,7 +25,7 @@ function fixture(count) {
     date: new Date(Date.UTC(2026, 0, i + 1)).toISOString().slice(0, 10),
     category: i % 2 ? 'Agent' : '学习',
     tags: [i % 3 ? '笔记' : '工具'],
-    url: `./posts/test-${i + 1}.html`,
+    url: i === 1 ? './posts/agent-loop.html' : `./posts/test-${i + 1}.html`,
   })) };
 }
 
@@ -82,6 +82,22 @@ function fixture(count) {
       await page.close();
     }
     console.log('PASS: 0/1/10/11/35/100 articles, ranges, order, boundaries, focus, no omissions or duplicates');
+
+    const seriesPage = await open(10);
+    const card = seriesPage.locator('#agent-series');
+    assert.ok(await card.isHidden());
+    await category(seriesPage, 'Agent');
+    assert.ok(await card.isVisible());
+    assert.match(await card.locator('#series-start').getAttribute('href'), /agent-loop\.html$/);
+    await seriesPage.reload();
+    assert.ok(await card.isVisible());
+    await category(seriesPage, '学习');
+    assert.ok(await card.isHidden());
+    await seriesPage.goBack();
+    assert.ok(await card.isVisible());
+    await category(seriesPage, '全部文章');
+    assert.ok(await card.isHidden());
+    await seriesPage.close();
 
     const page = await open(100, '?page=5');
     assert.deepEqual(await page.locator('#pagination button').allTextContents(), ['上一页', '1', '4', '5', '6', '10', '下一页']);

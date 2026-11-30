@@ -101,6 +101,7 @@
     ['agent-loop', 'Loop'], ['function-calling', 'Function Calling'],
     ['context-engineering', 'Context'], ['agent-memory', 'Memory'], ['agent-sandbox', 'Sandbox'],
   ];
+  const seriesCard = document.getElementById('agent-series');
   const pathList = document.getElementById('series-path');
   const steps = [];
   for (const [slug, label] of readingPath) {
@@ -117,7 +118,6 @@
   if (steps.length) {
     document.getElementById('series-count').textContent = 'SERIES · ' + seriesPosts.length + ' 篇';
     document.getElementById('series-start').href = steps[0].href;
-    document.getElementById('agent-series').hidden = false;
   }
 
   function addCategory(name, label, count) {
@@ -213,6 +213,7 @@
     const start = (currentPage - 1) * pageSize;
     const visible = matches.slice(start, start + pageSize);
     categoryButtons.forEach(({ name, button }) => button.setAttribute('aria-pressed', String(name === selectedCategory)));
+    seriesCard.hidden = selectedCategory !== 'Agent' || steps.length === 0;
     resultTitle.textContent = selectedCategory === null ? '全部文章' : selectedCategory;
     resultCount.textContent = `${keywords.length ? '找到 ' : '共 '}${matches.length} 篇文章`
       + (totalPages ? ` · 第 ${currentPage} / ${totalPages} 页` : '');
