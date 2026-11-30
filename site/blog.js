@@ -103,7 +103,7 @@
   ];
   const seriesCard = document.getElementById('agent-series');
   const pathList = document.getElementById('series-path');
-  const steps = [];
+  let hasPathSteps = false;
   for (const [slug, label] of readingPath) {
     const url = new URL('./posts/' + slug + '.html', location.href).href;
     const post = seriesPosts.find(item => item.url === url);
@@ -111,13 +111,15 @@
     const step = element('a', 'path-step', label);
     step.href = post.url;
     step.title = post.title;
-    if (steps.length) pathList.append(element('span', 'path-arrow', '›'));
+    if (hasPathSteps) pathList.append(element('span', 'path-arrow', '›'));
     pathList.append(step);
-    steps.push(step);
+    hasPathSteps = true;
   }
-  if (steps.length) {
+  pathList.hidden = !hasPathSteps;
+  const seriesStart = seriesPosts.find(post => post.url === articleUrl(data.agentSeriesStart));
+  if (seriesStart) {
     document.getElementById('series-count').textContent = 'SERIES · ' + seriesPosts.length + ' 篇';
-    document.getElementById('series-start').href = steps[0].href;
+    document.getElementById('series-start').href = seriesStart.url;
   }
 
   function addCategory(name, label, count) {
@@ -213,7 +215,7 @@
     const start = (currentPage - 1) * pageSize;
     const visible = matches.slice(start, start + pageSize);
     categoryButtons.forEach(({ name, button }) => button.setAttribute('aria-pressed', String(name === selectedCategory)));
-    seriesCard.hidden = selectedCategory !== 'Agent' || steps.length === 0;
+    seriesCard.hidden = selectedCategory !== 'Agent' || !seriesStart;
     resultTitle.textContent = selectedCategory === null ? '全部文章' : selectedCategory;
     resultCount.textContent = `${keywords.length ? '找到 ' : '共 '}${matches.length} 篇文章`
       + (totalPages ? ` · 第 ${currentPage} / ${totalPages} 页` : '');

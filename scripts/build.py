@@ -22,6 +22,14 @@ PREVIEW = ROOT / "preview"
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
+AGENT_READING_ORDER = (
+    "chatbot-to-agent", "agent-loop", "function-calling",
+    "context-engineering", "agent-memory", "agent-todo",
+    "agent-modes", "agent-sandbox", "agent-hooks",
+    "subagent-intro", "agent-teams", "git-worktree",
+)
+
+
 def fail(path: Path, message: str) -> ValueError:
     return ValueError(f"{path.relative_to(ROOT)}: {message}")
 
@@ -70,7 +78,21 @@ def parse_post(path: Path) -> dict | None:
     }
 
 
-def render_post(post: dict) -> tuple[str, str]:
+def article_navigation(previous: dict | None, following: dict | None) -> str:
+    links = []
+    for relation, label, target in (("prev", "← 上一篇", previous), ("next", "下一篇 →", following)):
+        if target is None:
+            continue
+        links.append(
+            f'<a rel="{relation}" href="./{target["slug"]}.html">'
+            f'<span>{label}</span><strong>{html.escape(target["title"])}</strong></a>'
+        )
+    if not links:
+        return ""
+    return '<nav class="article-navigation" aria-label="相邻文章">' + "".join(links) + "</nav>"
+
+
+def render_post(post: dict, navigation: str) -> tuple[str, str]:
     escaped = {key: html.escape(str(post[key]), quote=True) for key in ("title", "date", "category")}
     parser = MarkdownIt("commonmark", {"html": False}).enable("table").enable("strikethrough")
     tokens = parser.parse(post["body"])
@@ -100,7 +122,7 @@ def render_post(post: dict) -> tuple[str, str]:
     body = parser.renderer.render(tokens, parser.options, {})
     tags = "".join(f"<span>{html.escape(tag)}</span>" for tag in post["tags"])
     page = Template((ROOT / "templates" / "article.html").read_text(encoding="utf-8")).substitute(
-        **escaped, tags=tags, body=body, toc="\n".join(toc_items), section_count=section_count
+        **escaped, tags=tags, body=body, navigation=navigation, toc="\n".join(toc_items), section_count=section_count
     )
     return page, excerpt if len(excerpt) <= 100 else excerpt[:99] + "…"
 
@@ -143,15 +165,33 @@ def build(preview_posts: int = 0, preview: bool = False) -> None:
         shutil.copytree(ROOT / "content" / "images", output / "images", dirs_exist_ok=True)
     (output / "posts").mkdir(exist_ok=True)
 
+    posts.sort(key=lambda post: post["date"], reverse=True)
+    groups: dict[str, list[dict]] = {}
+    for post in posts:
+        groups.setdefault(post["category"], []).append(post)
+    agent_posts = groups.get("Agent", [])
+    rank = {slug: position for position, slug in enumerate(AGENT_READING_ORDER)}
+    agent_posts.sort(key=lambda post: rank.get(post["slug"], len(rank)))
+
+    navigation = {}
+    for group in groups.values():
+        for position, post in enumerate(group):
+            previous = group[position - 1] if position > 0 else None
+            following = group[position + 1] if position + 1 < len(group) else None
+            navigation[post["slug"]] = article_navigation(previous, following)
+
     index = []
     for post in posts:
-        page, excerpt = render_post(post)
+        page, excerpt = render_post(post, navigation[post["slug"]])
         (output / "posts" / f"{post['slug']}.html").write_text(page, encoding="utf-8")
         index.append({key: post[key] for key in ("title", "date", "category", "tags")}
                      | {"url": f"./posts/{post['slug']}.html", "excerpt": excerpt})
-    index.sort(key=lambda item: item["date"], reverse=True)
     categories = ["Agent", *(post["category"] for post in index if post["category"] != "Agent")]
-    data = json.dumps({"categories": list(dict.fromkeys(categories)), "posts": index}, ensure_ascii=False, indent=2)
+    data = json.dumps({
+        "categories": list(dict.fromkeys(categories)),
+        "posts": index,
+        "agentSeriesStart": f"./posts/{agent_posts[0]['slug']}.html" if agent_posts else None,
+    }, ensure_ascii=False, indent=2)
     safe_data = data.replace("<", "\\u003c")
     (output / "blog-data.js").write_text(f"window.BLOG_DATA = {safe_data};\n", encoding="utf-8")
     # This directory contains only pages generated from Markdown.
