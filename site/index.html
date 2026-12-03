@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="theme-color" content="#F7F6F2">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="xkgc__ 的个人主页：985 · 人工智能 · 研0，关注大模型 Agent、持续学习与后训练，践行大水理论与大睡理论。" />
+  <meta name="description" content="xkgc__ 的个人主页：吉林大学人工智能硕士，现阶段专注 Agent Harness 与后端工程。">
   <title>xkgc__ · 个人主页</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23151514'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23D94F2A' font-family='monospace' font-weight='700' font-size='28'%3Exk_%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./base.css">
@@ -64,8 +64,8 @@
         </h1>
 
         <p class="hero-subtitle">
-          <strong>吉林大学 · 人工智能</strong>，关注大模型 Agent、持续学习与后训练。<br />
-          在算力与梯度之外，认真践行 <span class="serif-italic">大水理论</span> 与 <span class="serif-italic">大睡理论</span>。
+          <strong>吉林大学人工智能硕士</strong>，现阶段专注 Agent Harness 与后端工程。<br>
+          喜欢从真实问题出发做趁手的工具，把原理和踩过的坑写清楚。
         </p>
 
         <div class="hero-actions">
@@ -85,17 +85,24 @@
 
       <div class="bento-grid">
         <section class="bento-card bento-research" aria-labelledby="research-heading">
-          <h2 id="research-heading" class="card-kicker">Research Focus · 研究方向</h2>
-          <div class="research-tabs" role="group" aria-label="选择研究方向">
-            <button type="button" class="research-tab active" aria-pressed="true" data-topic="agent">LLM Agent</button>
-            <button type="button" class="research-tab" aria-pressed="false" data-topic="cl">Continual Learning</button>
-            <button type="button" class="research-tab" aria-pressed="false" data-topic="post">Post-training</button>
-          </div>
-          <div class="research-panel" aria-live="polite">
-            <span class="research-panel-label mono">CORE QUESTION · 核心关注</span>
-            <p class="research-question" id="research-question">当任务跨越多轮对话和工具调用，Agent 怎样记住关键信息、发现错误，再继续执行？</p>
-            <div class="keyword-list" id="research-keywords"><span class="keyword-chip">Tool Use</span><span class="keyword-chip">Agent Memory</span><span class="keyword-chip">Self-Reflection</span></div>
-          </div>
+          <h2 id="research-heading" class="card-kicker">Focus · 最近在折腾</h2>
+          <ol class="focus-list">
+            <li class="focus-item">
+              <span class="focus-num" aria-hidden="true">01</span>
+              <strong class="focus-name">Agent Harness</strong>
+              <p class="focus-desc">拆解并实现 Agent 的核心运行链路，把学到的东西和踩过的坑整理成系列笔记。<a class="focus-link" href="./blog.html?category=Agent">系列笔记 →</a></p>
+            </li>
+            <li class="focus-item">
+              <span class="focus-num" aria-hidden="true">02</span>
+              <strong class="focus-name">面试音频复盘</strong>
+              <p class="focus-desc">在写面试录音复盘工具 InterviewReplay，方便回听追问、整理问答和导出 Markdown。<a class="focus-link" href="./projects.html">项目详情 →</a></p>
+            </li>
+            <li class="focus-item">
+              <span class="focus-num" aria-hidden="true">03</span>
+              <strong class="focus-name">表达与逻辑</strong>
+              <p class="focus-desc">一边复盘录音一边写长文，试着把复杂的技术问题用大白话讲透。</p>
+            </li>
+          </ol>
         </section>
         <section class="bento-card bento-now" aria-labelledby="now-heading">
           <div>
@@ -117,8 +124,32 @@
     <section class="section-block" aria-labelledby="lab-heading">
       <div class="section-head"><div><span class="section-index">Lab &amp; Output</span><h2 class="section-title" id="lab-heading">项目与研究记录</h2></div></div>
       <div class="collections">
-        <div id="projects"><a class="collection-entry" href="./projects.html"><span class="section-index">Projects</span><h3>项目实践</h3><p>代码、工具与实验记录</p></a><ul class="collection-list" id="project-list"></ul></div>
-        <div id="publications"><a class="collection-entry" href="./publications.html"><span class="section-index">Publications</span><h3>论文与研究成果</h3><p>论文、预印本与相关资料</p></a><ul class="collection-list" id="publication-list"></ul></div>
+        <div id="projects">
+          <a class="collection-entry" href="./projects.html">
+            <div>
+              <span class="section-index">Projects</span>
+              <h3>项目实践</h3>
+              <p>代码、工具与实验记录</p>
+            </div>
+            <div class="collection-foot" id="project-summary">
+              <span class="collection-status mono">整理中</span>
+              <span class="collection-arrow mono" aria-hidden="true">→</span>
+            </div>
+          </a>
+        </div>
+        <div id="publications">
+          <a class="collection-entry" href="./publications.html">
+            <div>
+              <span class="section-index">Publications</span>
+              <h3>论文与研究成果</h3>
+              <p>论文、预印本与相关资料</p>
+            </div>
+            <div class="collection-foot" id="publication-summary">
+              <span class="collection-status mono">整理中</span>
+              <span class="collection-arrow mono" aria-hidden="true">→</span>
+            </div>
+          </a>
+        </div>
       </div>
     </section>
     <section class="section-block" id="contact" aria-labelledby="contact-heading">
