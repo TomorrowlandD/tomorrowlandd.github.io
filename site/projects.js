@@ -42,6 +42,7 @@
               label: cleanText(item.label),
               url: cleanText(item.url),
               primary: Boolean(item.primary),
+              newTab: Boolean(item.newTab),
               note: cleanText(item.note),
             }))
         : [];
@@ -152,10 +153,11 @@
           const resolved = resolveLink(item.url);
           if (resolved) {
             const btnClass = item.primary ? 'project-btn project-btn-primary' : 'project-btn';
-            const suffix = resolved.external ? ' ↗' : ' →';
+            const openNewTab = resolved.external || item.newTab;
+            const suffix = openNewTab ? ' ↗' : ' →';
             const anchor = element('a', btnClass, item.label + suffix);
             anchor.href = resolved.href;
-            if (resolved.external) {
+            if (openNewTab) {
               anchor.target = '_blank';
               anchor.rel = 'noopener noreferrer';
             }

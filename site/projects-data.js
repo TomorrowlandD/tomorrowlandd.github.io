@@ -44,15 +44,26 @@ window.PROJECTS_DATA = {
           url: 'https://github.com/TomorrowlandD/InterviewReplay',
           primary: true,
         },
-        // 后续部署前端独立 Demo 模式或写完复盘文章后，取消注释即可自动出现按钮：
-        // { label: '在线 Demo', url: 'https://...', primary: false },
+        {
+          label: '在线 Demo',
+          url: './demos/interview-replay/index.html',
+          primary: false,
+          newTab: true,
+        },
         // { label: '架构笔记', url: './posts/xxx.html', primary: false },
       ],
-      // 截图验收完成后，将图片放到 site/figures/（试改期可放 preview/overrides/figures/），取消下方注释即可自动展示：
-      // images: [
-      //   { src: './figures/interview-replay-detail.png', alt: '面试复盘详情页（音文三向联动）', caption: '复盘详情页 · 音文三向联动与双模式校对' },
-      //   { src: './figures/interview-replay-list.png', alt: '面试档案列表页', caption: '面试档案列表与异步任务状态追踪' },
-      // ],
+      images: [
+        {
+          src: './figures/interview-replay-detail.png',
+          alt: '面试复盘详情页（音文三向联动）',
+          caption: '复盘详情页 · 音文三向联动与双模式校对',
+        },
+        {
+          src: './figures/interview-replay-list.png',
+          alt: '面试档案列表页',
+          caption: '面试档案列表与异步任务状态追踪',
+        },
+      ],
       url: './projects.html',
       urlLabel: '项目详情',
     },
