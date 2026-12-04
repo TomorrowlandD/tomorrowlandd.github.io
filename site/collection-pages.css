@@ -434,8 +434,3 @@ html:has(.hobby-lightbox[open]) { overflow: hidden; }
   .interest-list, .edu-list, .project-highlights { grid-template-columns: 1fr; }
   .project-showcase-card { gap: 18px; }
 }
-
-[data-theme="dark"] .interest-list strong,
-[data-theme="dark"] .project-highlight-num { color: var(--heading); }
-[data-theme="dark"] .project-stack-chip { background: var(--bg-tint); }
-[data-theme="dark"] .project-btn-primary:hover { color: var(--bg-page); }

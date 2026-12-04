@@ -782,9 +782,3 @@ html { scroll-padding-top: 84px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
-
-/* Dark theme overrides for the homepage. */
-[data-theme="dark"] .section-index { color: var(--muted); }
-[data-theme="dark"] :is(.brand:hover .brand-badge, .btn-primary:hover, .copy-pill:hover) {
-  color: var(--bg-page);
-}

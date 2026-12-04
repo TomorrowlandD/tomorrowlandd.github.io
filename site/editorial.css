@@ -207,6 +207,3 @@ main {
 @media (max-width: 380px) {
   .nav-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-
-[data-theme="dark"] .eyebrow { color: var(--muted); }
-[data-theme="dark"] .brand-mark { color: var(--bg-page); }
