@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -20,6 +21,7 @@ SITE = ROOT / "site"
 CONTENT = ROOT / "content" / "posts"
 PREVIEW = ROOT / "preview"
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+ASSET_REF = re.compile(r'(?P<attr>\b(?:href|src))="(?P<path>(?:\.\.?/)+[^"?#]+\.(?:css|js|svg))(?:\?v=[0-9a-f]+)?"')
 
 
 AGENT_READING_ORDER = {
@@ -218,7 +220,35 @@ def build(preview_posts: int = 0, preview: bool = False) -> None:
                 target = output / source.relative_to(PREVIEW / "overrides")
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(source, target)
+    stamp_assets(output)
     print(f"已生成 {len(posts)} 篇文章：{output}")
+
+
+def stamp_assets(output: Path) -> None:
+    """Append content-hash query parameters to local CSS/JS links for cache busting."""
+    root = output.resolve()
+    hashes: dict[Path, str] = {}
+
+    def asset_hash(path: Path) -> str:
+        digest = hashes.get(path)
+        if digest is None:
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()[:8]
+            hashes[path] = digest
+        return digest
+
+    for html_file in sorted(output.rglob("*.html")):
+        original = html_file.read_text(encoding="utf-8")
+
+        def replace(match: re.Match[str]) -> str:
+            rel_path = match.group("path")
+            resolved = (html_file.parent / rel_path).resolve()
+            if not resolved.is_file() or not resolved.is_relative_to(root):
+                return match.group(0)
+            return f'{match.group("attr")}="{rel_path}?v={asset_hash(resolved)}"'
+
+        updated = ASSET_REF.sub(replace, original)
+        if updated != original:
+            html_file.write_text(updated, encoding="utf-8")
 
 
 if __name__ == "__main__":
