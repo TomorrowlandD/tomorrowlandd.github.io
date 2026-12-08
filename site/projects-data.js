@@ -19,7 +19,7 @@ window.PROJECTS_DATA = {
       title: 'InterviewReplay',
       subtitle: '面试录音结构化复盘与个人知识沉淀工具',
       type: '全栈项目',
-      status: '进行中 · 准备开源',
+      status: '开源维护中',
       period: '2026',
       summary:
         '面向技术岗求职者的面试录音复盘工具，将几十分钟的面试录音转化为可精准回听、可人工校对、可结构化复盘并一键导出 Markdown 的个人面试档案。',
