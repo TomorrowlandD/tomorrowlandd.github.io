@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="关于 xkgc__：个人简介、教育经历与生活切片。">
+    <meta name="theme-color" content="#F7F6F2">
+    <title>About · xkgc__</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+${theme_init}
+    <link rel="stylesheet" href="./base.css">
+    <link rel="stylesheet" href="./editorial.css">
+    <link rel="stylesheet" href="./collection-pages.css">
+    <link rel="stylesheet" href="./dark-theme.css">
+    <script defer src="./blog-data.js"></script>
+    <script defer src="./opensource-data.js"></script>
+    <script defer src="./projects-data.js"></script>
+    <script defer src="./theme.js"></script>
+    <script defer src="./lightbox.js"></script>
+    <script defer src="./quick-search.js"></script>
+  </head>
+  <body id="top" data-root="./">
+    <a class="skip-link" href="#main">跳到主要内容</a>
+${header}
+    <main class="container" id="main">
+      <section class="page-intro" aria-labelledby="page-title">
+        <p class="eyebrow">PROFILE</p>
+        <div class="hero-title-row">
+          <h1 class="page-title" id="page-title">关于我</h1>
+          <span class="page-title-sub serif-italic" lang="en">About</span>
+        </div>
+        <p class="page-lead">我的背景、教育经历与生活切片。</p>
+      </section>
+      <div class="about-layout">
+        <section class="about-block" aria-labelledby="bio-heading">
+          <h2 id="bio-heading">简介</h2>
+          <p>我是 xkgc__，吉林大学人工智能硕士，主要方向是 Agent 工程与后端开发。</p>
+          <p>目前在持续参与开源项目 DeepTutor，同时维护个人项目 InterviewReplay。这里记录我的代码、文章和一些写代码之外的兴趣。</p>
+        </section>
+        <section class="about-block" aria-labelledby="edu-heading">
+          <h2 id="edu-heading">教育经历</h2>
+          <ul class="edu-list">
+            <li>
+              <img class="edu-logo" src="./figures/jlu-logo.jpg" alt="吉林大学校徽" loading="lazy">
+              <div class="edu-info">
+                <span class="edu-period">2027 级</span>
+                <span class="edu-school">吉林大学 · 人工智能</span>
+                <span class="edu-degree">硕士研究生</span>
+              </div>
+            </li>
+            <li>
+              <img class="edu-logo" src="./figures/jxust-logo.jpeg" alt="江西理工大学校徽" loading="lazy">
+              <div class="edu-info">
+                <span class="edu-period">2023 级</span>
+                <span class="edu-school">江西理工大学 · 软件工程</span>
+                <span class="edu-degree">本科</span>
+              </div>
+            </li>
+          </ul>
+        </section>
+        <section class="about-block" aria-labelledby="internship-heading">
+          <h2 id="internship-heading">实习经历</h2>
+          <div class="internship-placeholder">
+            <span class="internship-status">正在准备中</span>
+            <p>期待开启第一段实习，未来将在这里记录实践与收获。</p>
+          </div>
+        </section>
+        <section class="about-block" aria-labelledby="hobbies-heading">
+          <h2 id="hobbies-heading">个人兴趣</h2>
+          <p>在算力与梯度之外，偶尔打打《王者荣耀》。</p>
+          <div class="hobby-gallery" data-lightbox-group>
+            <button type="button" data-lightbox-trigger data-lightbox-caption="S45 赛季单排记录" aria-haspopup="dialog" aria-label="放大查看单排截图">
+              <img src="./figures/hok-solo.jpg" alt="王者荣耀 S45 赛季单排截图" loading="lazy">
+            </button>
+            <button type="button" data-lightbox-trigger data-lightbox-caption="S45 赛季巅峰赛记录" aria-haspopup="dialog" aria-label="放大查看巅峰赛截图">
+              <img src="./figures/hok-peak.png" alt="王者荣耀 S45 赛季巅峰赛截图" loading="lazy">
+            </button>
+            <button type="button" data-lightbox-trigger data-lightbox-caption="S45 赛季连胜记录" aria-haspopup="dialog" aria-label="放大查看连胜截图">
+              <img src="./figures/hok-streak.jpg" alt="王者荣耀 S45 赛季连胜截图" loading="lazy">
+            </button>
+          </div>
+          <p class="hobby-caption">S45赛季情况</p>
+        </section>
+        <section class="about-block" aria-labelledby="exploring-heading">
+          <h2 id="exploring-heading">未来探索</h2>
+          <ul class="interest-list">
+            <li><strong>摄影与影像</strong> 计划通过大疆 Pocket 3 学习摄影，记录日常与旅途。</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+${footer}
+${quick_search}
+    <dialog class="media-lightbox" id="media-lightbox" aria-label="图片放大预览">
+      <span class="media-lightbox-counter mono" hidden></span>
+      <div class="media-lightbox-zoom" role="group" aria-label="缩放控制">
+        <button type="button" class="media-lightbox-zoom-out" aria-label="缩小">−</button>
+        <button type="button" class="media-lightbox-zoom-reset mono" aria-label="重置缩放">100%</button>
+        <button type="button" class="media-lightbox-zoom-in" aria-label="放大">+</button>
+      </div>
+      <button type="button" class="media-lightbox-close" autofocus>关闭</button>
+      <button type="button" class="media-lightbox-nav media-lightbox-prev" aria-label="上一张" hidden>‹</button>
+      <img alt="">
+      <button type="button" class="media-lightbox-nav media-lightbox-next" aria-label="下一张" hidden>›</button>
+      <p class="media-lightbox-caption" hidden></p>
+    </dialog>
+  </body>
+</html>

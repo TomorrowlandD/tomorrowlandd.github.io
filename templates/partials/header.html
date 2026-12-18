@@ -1,0 +1,30 @@
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="${brand_href}" class="brand" aria-label="${brand_aria}">
+        <span class="brand-badge">xk_</span>
+        <span class="mono">xkgc__</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航" lang="en">
+        <a class="nav-link" href="${root}opensource.html"${nav_current_opensource} data-search-label="开源贡献">Open Source</a>
+        <a class="nav-link" href="${root}projects.html"${nav_current_projects} data-search-label="项目实践">Projects</a>
+        <a class="nav-link" href="${root}blog.html"${nav_current_blog} data-search-label="博客笔记">Blog</a>
+        <a class="nav-link" href="${root}publications.html"${nav_current_publications} data-search-label="论文与研究成果">Publications</a>
+        <a class="nav-link" href="${root}about.html"${nav_current_about} data-search-label="关于我">About</a>
+        <a class="nav-link" href="${contact_href}" data-search-label="保持联系">Contact</a>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" class="cmd-trigger" id="open-cmd-btn" aria-label="打开命令面板">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="cmd-label">快速检索</span>
+          <span class="cmd-kbd" id="search-shortcut">Ctrl K</span>
+        </button>
+
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle-btn" aria-label="切换明暗主题" title="切换明暗主题"></button>
+      </div>
+    </div>
+  </header>

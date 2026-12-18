@@ -4,75 +4,10 @@ body {
   flex-direction: column;
 }
 
-/* 黄金阅读宽度容器 */
+/* 子页黄金阅读宽度容器 */
 .container {
-  width: min(920px, calc(100% - 48px));
+  width: min(960px, calc(100% - 48px));
   margin-inline: auto;
-}
-
-/* ==========================================================================
-   3. 顶部吸顶玻璃导航栏
-   ========================================================================== */
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-mono);
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.04em;
-}
-
-.brand-mark {
-  width: 26px;
-  height: 26px;
-  border-radius: 7px;
-  background: var(--accent);
-  color: #FFFFFF;
-  display: grid;
-  place-items: center;
-  font-size: 18px;
-  font-weight: 500;
-  line-height: 1;
-  transition: transform 200ms var(--ease);
-}
-
-.brand:hover .brand-mark {
-  transform: rotate(-8deg) scale(1.05);
-}
-
-.topbar-tools {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.tool-btn {
-  height: 34px;
-  padding: 0 10px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  color: var(--muted);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  font-size: 12.5px;
-  box-shadow: var(--shadow-sm);
-  transition: border-color 180ms var(--ease), color 180ms var(--ease), transform 180ms var(--ease);
-}
-
-.tool-btn:hover {
-  border-color: var(--border-strong);
-  color: var(--ink);
-  transform: translateY(-1px);
-}
-
-.tool-btn.icon-only {
-  width: 34px;
-  padding: 0;
 }
 
 .kbd-cap {
@@ -86,9 +21,6 @@ body {
   color: var(--ink-secondary);
 }
 
-/* ==========================================================================
-   4. 页面标题
-   ========================================================================== */
 main {
   flex: 1;
   padding-bottom: 72px;
@@ -132,35 +64,6 @@ main {
   margin: 12px 0 0;
   font-size: 15.5px;
   color: var(--muted);
-  max-width: 560px;
-}
-
-/* ==========================================================================
-   8. 轻量页脚 (Footer)
-   ========================================================================== */
-.site-footer {
-  border-top: 1px solid var(--border);
-  padding: 24px 0 36px;
-  font-size: 12.5px;
-  color: var(--muted);
-}
-
-.footer-links {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.footer-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--muted);
-  transition: color 180ms var(--ease);
-}
-
-.footer-link:hover {
-  color: var(--accent);
 }
 
 @media (max-width: 720px) {
@@ -168,42 +71,7 @@ main {
     width: calc(100% - 32px);
   }
 
-  .topbar-inner {
-    flex-wrap: wrap;
-    padding: 10px 0;
-    gap: 8px;
-  }
-
-  .nav-links {
-    order: 3;
-    width: 100%;
-    overflow-x: auto;
-    padding-top: 8px;
-    border-top: 1px solid var(--border);
-    scrollbar-width: none;
-    flex-wrap: wrap;
-    justify-content: space-between;
-  }
-
-  .nav-link { padding: 4px; }
-
-  .nav-links::-webkit-scrollbar {
-    display: none;
-  }
-
   .page-intro {
     padding: 32px 0 22px;
   }
-
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    transition-duration: 0.01ms !important;
-  }
-}
-
-@media (max-width: 380px) {
-  .nav-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

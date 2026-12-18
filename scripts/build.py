@@ -18,10 +18,50 @@ from markdown_it import MarkdownIt
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
+PAGES = ROOT / "pages"
+TEMPLATES = ROOT / "templates"
+PARTIALS = TEMPLATES / "partials"
 CONTENT = ROOT / "content" / "posts"
 PREVIEW = ROOT / "preview"
+NAV_KEYS = ("opensource", "projects", "blog", "publications", "about")
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 ASSET_REF = re.compile(r'(?P<attr>\b(?:href|src))="(?P<path>(?:\.\.?/)+[^"?#]+\.(?:css|js|svg))(?:\?v=[0-9a-f]+)?"')
+
+
+def render_partials(page_key: str, root: str = "./") -> dict[str, str]:
+    is_home = page_key == "index"
+    nav_flags = {
+        f"nav_current_{key}": ' aria-current="page"' if key == page_key else ""
+        for key in NAV_KEYS
+    }
+    header = Template((PARTIALS / "header.html").read_text(encoding="utf-8")).substitute(
+        root=root,
+        brand_href="#top" if is_home else f"{root}index.html",
+        brand_aria="xkgc__ 返回顶部" if is_home else "xkgc__ 返回主页",
+        contact_href="#contact" if is_home else f"{root}index.html#contact",
+        **nav_flags,
+    )
+    footer = Template((PARTIALS / "footer.html").read_text(encoding="utf-8")).substitute(
+        footer_home_link="" if is_home else f'<a class="footer-link" href="{root}index.html">返回主页</a>',
+    )
+    return {
+        "theme_init": (PARTIALS / "theme-init.html").read_text(encoding="utf-8"),
+        "header": header,
+        "footer": footer,
+        "quick_search": (PARTIALS / "quick-search.html").read_text(encoding="utf-8"),
+    }
+
+
+def build_pages(output: Path) -> int:
+    count = 0
+    if not PAGES.exists():
+        return count
+    for source in sorted(PAGES.glob("*.html")):
+        partials = render_partials(source.stem, root="./")
+        rendered = Template(source.read_text(encoding="utf-8")).safe_substitute(**partials)
+        (output / source.name).write_text(rendered, encoding="utf-8")
+        count += 1
+    return count
 
 
 AGENT_READING_ORDER = {
@@ -131,8 +171,15 @@ def render_post(post: dict, navigation: str) -> tuple[str, str]:
         )
     body = parser.renderer.render(tokens, parser.options, {})
     tags = "".join(f"<span>{html.escape(tag)}</span>" for tag in post["tags"])
-    page = Template((ROOT / "templates" / "article.html").read_text(encoding="utf-8")).substitute(
-        **escaped, tags=tags, body=body, navigation=navigation, toc="\n".join(toc_items), section_count=section_count
+    partials = render_partials("blog", root="../")
+    page = Template((TEMPLATES / "article.html").read_text(encoding="utf-8")).safe_substitute(
+        **escaped,
+        **partials,
+        tags=tags,
+        body=body,
+        navigation=navigation,
+        toc="\n".join(toc_items),
+        section_count=section_count,
     )
     return page, excerpt if len(excerpt) <= 100 else excerpt[:99] + "…"
 
@@ -168,9 +215,10 @@ def build(preview_posts: int = 0, preview: bool = False) -> None:
         })
 
     if preview:
-        generated = {"posts", "blog-data.js", "images"}
+        generated = {"posts", "blog-data.js", "images", *(p.name for p in PAGES.glob("*.html"))} if PAGES.exists() else {"posts", "blog-data.js", "images"}
         shutil.copytree(SITE, output, dirs_exist_ok=True,
                         ignore=lambda folder, names: generated.intersection(names) if Path(folder) == SITE else set())
+    page_count = build_pages(output)
     if (ROOT / "content" / "images").exists():
         shutil.copytree(ROOT / "content" / "images", output / "images", dirs_exist_ok=True)
     (output / "posts").mkdir(exist_ok=True)
@@ -221,7 +269,7 @@ def build(preview_posts: int = 0, preview: bool = False) -> None:
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(source, target)
     stamp_assets(output)
-    print(f"已生成 {len(posts)} 篇文章：{output}")
+    print(f"已生成 {page_count} 个页面与 {len(posts)} 篇文章：{output}")
 
 
 def stamp_assets(output: Path) -> None:
@@ -237,6 +285,8 @@ def stamp_assets(output: Path) -> None:
         return digest
 
     for html_file in sorted(output.rglob("*.html")):
+        if "demos" in html_file.relative_to(output).parts:
+            continue
         original = html_file.read_text(encoding="utf-8")
 
         def replace(match: re.Match[str]) -> str:

@@ -231,7 +231,7 @@
 
   search.disabled = false;
   searchSubmit.disabled = false;
-  document.getElementById('quick-search-btn').addEventListener('click', () => search.focus());
+  document.getElementById('quick-search-btn')?.addEventListener('click', () => search.focus());
   document.addEventListener('keydown', event => {
     if (event.key === '/' && !event.ctrlKey && !event.altKey && !event.metaKey
         && !event.target.closest('input, textarea, [contenteditable="true"]')) {

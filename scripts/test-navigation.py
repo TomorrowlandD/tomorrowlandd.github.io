@@ -22,11 +22,11 @@ from websocket import create_connection
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 TARGETS = {
-    "Home": "index.html",
-    "About": "about.html",
-    "Publications": "publications.html",
+    "Open Source": "opensource.html",
     "Projects": "projects.html",
     "Blog": "blog.html",
+    "Publications": "publications.html",
+    "About": "about.html",
     "Contact": "index.html#contact",
 }
 WIDTHS = (1440, 760, 390, 320)
@@ -124,7 +124,7 @@ class Browser:
 
 
 def main() -> None:
-    pages = [SITE / name for name in ("index.html", "about.html", "publications.html", "projects.html", "blog.html")]
+    pages = [SITE / name for name in ("index.html", "opensource.html", "projects.html", "blog.html", "publications.html", "about.html")]
     pages.extend(sorted((SITE / "posts").glob("*.html")))
     if any(not page.is_file() for page in pages):
         raise SystemExit("Build the site before testing navigation.")
@@ -145,18 +145,19 @@ def main() -> None:
                 browser.visit(page.as_uri())
                 links = browser.evaluate("""[...document.querySelectorAll('header nav a')].map(a => {
                     const r = a.getBoundingClientRect();
-                    return {name: a.textContent.trim().split(/\\s+/)[0], current: a.getAttribute('aria-current'),
+                    return {name: a.textContent.trim(), current: a.getAttribute('aria-current'),
                         shown: !!(r.width && r.height), left: r.left, right: r.right,
                         top: r.top, bottom: r.bottom};
                 })""")
                 actual = [link["name"] for link in links]
-                expected = list(TARGETS) if page.name != "index.html" else list(TARGETS)[1:]
+                expected = list(TARGETS)
                 if actual != expected:
                     failures.append(f"{width}px {name}: links {actual}; expected {expected}")
 
                 expected_current = {
-                    "about.html": "About", "publications.html": "Publications",
-                    "projects.html": "Projects", "blog.html": "Blog",
+                    "opensource.html": "Open Source", "projects.html": "Projects",
+                    "blog.html": "Blog", "publications.html": "Publications",
+                    "about.html": "About",
                 }.get(page.name)
                 if page.parent.name == "posts":
                     expected_current = "Blog"
@@ -193,7 +194,7 @@ def main() -> None:
                         continue
                     browser.visit(page.as_uri())
                     expression = ("[...document.querySelectorAll('header nav a')]"
-                                  f".find(a => a.textContent.trim().split(/\\s+/)[0] === {json.dumps(label)}).click()")
+                                  f".find(a => a.textContent.trim() === {json.dumps(label)}).click()")
                     try:
                         browser.evaluate(expression)
                     except RuntimeError:

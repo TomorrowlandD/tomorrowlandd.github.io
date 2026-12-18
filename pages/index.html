@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="theme-color" content="#F7F6F2">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="xkgc__ 的个人主页：吉林大学人工智能硕士，现阶段专注 Agent 核心模块优化与全栈工具开发。">
+  <title>xkgc__</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+${theme_init}
+  <link rel="stylesheet" href="./base.css">
+  <link rel="stylesheet" href="./home.css">
+  <link rel="stylesheet" href="./dark-theme.css">
+  <script defer src="./blog-data.js"></script>
+  <script defer src="./opensource-data.js"></script>
+  <script defer src="./publications-data.js"></script>
+  <script defer src="./projects-data.js"></script>
+  <script defer src="./theme.js"></script>
+  <script defer src="./opensource.js"></script>
+  <script defer src="./projects.js"></script>
+  <script defer src="./publications.js"></script>
+  <script defer src="./home.js"></script>
+  <script defer src="./quick-search.js"></script>
+  <script defer src="./email-copy.js"></script>
+</head>
+<body id="top" data-root="./">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+${header}
+  <main id="main" class="container">
+    <section class="hero-section" id="research">
+      <div class="hero-header">
+        <div class="status-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span class="mono">欢迎来到我的互联网一角</span>
+        </div>
+
+        <h1 class="hero-title">
+          你好，我是 <span class="handle">xkgc__</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          <strong>吉林大学人工智能硕士</strong>，现阶段专注 Agent 核心模块优化与全栈工具开发。<br>
+          在开源项目 <strong>DeepTutor</strong> 里改进并发调度与系统可靠性，独立维护面试复盘平台 <strong>InterviewReplay</strong>，顺手把原理和踩过的坑写清楚。
+        </p>
+
+        <div class="hero-actions">
+          <a href="./opensource.html" class="btn btn-primary">
+            <span>开源贡献</span>
+          </a>
+          <a href="./projects.html" class="btn btn-secondary">项目实践</a>
+          <a href="./blog.html" class="btn btn-secondary">阅读笔记</a>
+          <button type="button" class="btn btn-secondary" id="hero-copy-email">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>复制邮箱</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bento-grid">
+        <section class="bento-card bento-research" aria-labelledby="research-heading">
+          <h2 id="research-heading" class="card-kicker">Focus · 最近在折腾</h2>
+          <ol class="focus-list">
+            <li class="focus-item">
+              <span class="focus-num" aria-hidden="true">01</span>
+              <strong class="focus-name">DeepTutor 开源</strong>
+              <p class="focus-desc">在 DeepTutor 里看源码、修异步调度、并发和沙箱相关的问题。<a class="focus-link" href="./opensource.html">开源详情 →</a></p>
+            </li>
+            <li class="focus-item">
+              <span class="focus-num" aria-hidden="true">02</span>
+              <strong class="focus-name">InterviewReplay</strong>
+              <p class="focus-desc">持续打磨面试录音复盘工具，让回听追问、整理问答和导出笔记更顺手。<a class="focus-link" href="./projects.html">项目详情 →</a></p>
+            </li>
+            <li class="focus-item">
+              <span class="focus-num" aria-hidden="true">03</span>
+              <strong class="focus-name">Agent 机制笔记</strong>
+              <p class="focus-desc">把 Agent 的常见运行机制拆开讲明白，整理成一套尽量说人话的入门系列。<a class="focus-link" href="./blog.html?category=Agent">系列笔记 →</a></p>
+            </li>
+          </ol>
+        </section>
+        <section class="bento-card bento-now" aria-labelledby="now-heading">
+          <div>
+            <h2 class="card-kicker" id="now-heading"><span>Now · 近况</span><span>UTC+8</span></h2>
+            <div class="clock-row"><span class="clock-time" id="beijing-clock">北京时间</span><span class="clock-loc">BEIJING · CN</span></div>
+          </div>
+          <ul class="now-list">
+            <li>吉林大学 · 人工智能硕士</li>
+            <li><a href="./opensource.html">开源与项目 · DeepTutor &amp; InterviewReplay</a></li>
+            <li><a href="./blog.html">技术写作 · AI Agent 系列笔记</a></li>
+          </ul>
+          <button type="button" class="principle-box" id="principle-toggle"><span><span class="principle-tag">LIFE PRINCIPLE · 生活原则</span><span class="principle-text">大水理论</span></span><span class="principle-switch-hint">切换 ↻</span></button>
+        </section>
+      </div>
+    </section>
+
+    <section class="section-block" id="featured" aria-labelledby="featured-heading">
+      <div class="section-head">
+        <div>
+          <span class="section-index">Featured Work</span>
+          <h2 class="section-title" id="featured-heading">核心工程成果</h2>
+        </div>
+      </div>
+      <div class="featured-grid">
+        <article class="featured-card" id="opensource-home-card">
+          <div class="featured-card-top">
+            <span class="featured-kicker mono">OPEN SOURCE · FLAGSHIP</span>
+            <span class="featured-stats mono" data-os-stats>68.1k+ Stars · 18 PRs</span>
+          </div>
+          <h3 class="featured-title">HKUDS/DeepTutor</h3>
+          <p class="featured-summary" data-os-summary>围绕 Agent 运行时可靠性、异步并发调度与生产沙箱基础设施持续贡献。</p>
+          <div class="featured-metrics" data-os-metrics></div>
+          <div class="featured-actions">
+            <a class="featured-link-primary" href="./opensource.html">查看 4 项代表性贡献 →</a>
+            <a class="featured-link-secondary" href="https://github.com/HKUDS/DeepTutor/pulls?q=is%3Apr+author%3ATomorrowlandD" target="_blank" rel="noopener noreferrer">GitHub PRs ↗</a>
+          </div>
+        </article>
+
+        <article class="featured-card" id="project-home-card">
+          <div class="featured-card-top">
+            <span class="featured-kicker mono">FULL-STACK PROJECT</span>
+            <span class="featured-stats mono" data-project-status>开源维护中 · 2026</span>
+          </div>
+          <h3 class="featured-title" data-project-title>InterviewReplay</h3>
+          <p class="featured-summary" data-project-summary>面向求职与推免面试场景的 AI 录音结构化复盘平台，支持多人转写、智能摘要、结构化问答与音文锚点联动。</p>
+          <div class="featured-tags" data-project-tags></div>
+          <div class="featured-actions">
+            <a class="featured-link-primary" href="./projects.html">查看项目详情 →</a>
+            <a class="featured-link-secondary" href="./demos/interview-replay/index.html" target="_blank" rel="noopener noreferrer">在线 Demo ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block" id="blog" aria-labelledby="notes-heading">
+      <div class="section-head">
+        <div><span class="section-index">Selected Notes</span><h2 class="section-title" id="notes-heading">笔记与思考</h2></div>
+        <a class="btn btn-secondary" href="./blog.html">全部笔记</a>
+      </div>
+      <div class="notes-list" id="notes-list"></div>
+    </section>
+
+    <section class="section-block section-compact" id="publications" aria-labelledby="pub-heading">
+      <a class="collection-entry collection-entry-wide" href="./publications.html">
+        <div>
+          <span class="section-index">Academic Output</span>
+          <h2 class="collection-heading" id="pub-heading">论文与研究成果</h2>
+          <p>学术论文、预印本与研究资料归档</p>
+        </div>
+        <div class="collection-foot" id="publication-summary">
+          <span class="collection-status mono">整理中</span>
+          <span class="collection-arrow mono" aria-hidden="true">→</span>
+        </div>
+      </a>
+    </section>
+
+    <section class="section-block" id="contact" aria-labelledby="contact-heading">
+      <div class="section-head"><div><span class="section-index">Get in Touch</span><h2 class="section-title" id="contact-heading">保持联系</h2></div></div>
+      <div class="contact-strip">
+        <div class="contact-card">
+          <div class="contact-info">
+            <div class="contact-icon-wrap contact-icon-email" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2" fill="var(--bg-card)"></rect>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </div>
+            <div style="min-width: 0;">
+              <span class="contact-label">EMAIL</span>
+              <a href="mailto:tomorrowland_todo@163.com" class="contact-value">tomorrowland_todo@163.com</a>
+            </div>
+          </div>
+          <button type="button" class="copy-pill" id="contact-copy-email">复制</button>
+        </div>
+
+        <a href="https://github.com/TomorrowlandD" target="_blank" rel="noopener noreferrer" class="contact-card">
+          <div class="contact-info">
+            <div class="contact-icon-wrap" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+              </svg>
+            </div>
+            <div>
+              <span class="contact-label">GITHUB</span>
+              <span class="contact-value">@TomorrowlandD</span>
+            </div>
+          </div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--muted-soft);" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+
+        <a href="https://www.cnblogs.com/Tomorrowland" target="_blank" rel="noopener noreferrer" class="contact-card">
+          <div class="contact-info">
+            <div class="contact-icon-wrap" aria-hidden="true">
+              <img src="./figures/cnblogs-logo.png" width="38" height="38" alt="">
+            </div>
+            <div>
+              <span class="contact-label">CNBLOGS</span>
+              <span class="contact-value">博客园 · Tomorrowland</span>
+            </div>
+          </div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--muted-soft);" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+      </div>
+    </section>
+  </main>
+${footer}
+${quick_search}
+  <div id="copy-status" class="toast" role="status"></div>
+</body>
+</html>

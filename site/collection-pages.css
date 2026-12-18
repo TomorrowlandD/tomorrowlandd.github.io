@@ -14,7 +14,12 @@
 .about-block p, .placeholder p {
   margin: 0;
   color: var(--ink-secondary);
+  font-size: 15px;
   line-height: 1.85;
+}
+
+.about-block p + p {
+  margin-top: 12px;
 }
 
 .about-block:first-child, .placeholder {
@@ -100,45 +105,40 @@
   font-size: .85rem;
 }
 
-.hobby-lightbox {
-  position: fixed;
-  inset: 0;
-  box-sizing: border-box;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
-  margin: 0;
-  padding: 4rem 1rem;
-  border: 0;
-  background: transparent;
+/* ==========================================================================
+   Publications 数据列表卡片
+   ========================================================================== */
+.publications-list {
+  display: grid;
+  gap: 16px;
 }
 
-.hobby-lightbox[open] { display: grid; place-items: center; }
-.hobby-lightbox::backdrop { background: rgba(12, 12, 12, .86); }
-html:has(.hobby-lightbox[open]) { overflow: hidden; }
-
-.hobby-lightbox img {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: calc(100dvh - 8rem);
-  object-fit: contain;
-}
-
-.hobby-lightbox-close {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  min-height: 44px;
-  padding: 0 1rem;
+.pub-card {
+  display: grid;
+  gap: 10px;
+  padding: 22px 24px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   background: var(--bg-card);
-  color: var(--ink);
-  font: inherit;
-  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.pub-venue {
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.pub-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.pub-authors {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
 }
 
 .edu-list li { display: flex; align-items: center; gap: 16px; }
@@ -321,10 +321,65 @@ html:has(.hobby-lightbox[open]) { overflow: hidden; }
   line-height: 1.82;
 }
 
+.project-gallery-wrap {
+  display: grid;
+  gap: 10px;
+}
+
+.project-gallery-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.project-gallery-hint {
+  font-size: 12px;
+  color: var(--muted-soft);
+}
+
+.project-gallery-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.project-gallery-arrow {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-card-soft);
+  color: var(--ink-secondary);
+  font-size: 16px;
+  display: grid;
+  place-items: center;
+  transition: border-color 160ms var(--ease), color 160ms var(--ease);
+}
+
+.project-gallery-arrow:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .project-gallery {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 14px;
+}
+
+.project-gallery-strip {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 14px;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+}
+
+.project-gallery-strip .project-figure {
+  flex: 0 0 min(360px, 82%);
+  scroll-snap-align: start;
 }
 
 .project-figure {

@@ -5,17 +5,27 @@
   const themeButton = document.getElementById('theme-toggle-btn');
   const themeColor = document.querySelector('meta[name="theme-color"]');
 
-  function setTheme(theme) {
+  function syncTheme(theme) {
     root.dataset.theme = theme;
-    themeButton.setAttribute('aria-pressed', String(theme === 'dark'));
-    themeColor.content = getComputedStyle(root).getPropertyValue('--bg-page').trim();
+    if (themeButton) themeButton.setAttribute('aria-pressed', String(theme === 'dark'));
+    if (themeColor) {
+      const bg = getComputedStyle(root).getPropertyValue('--bg-page').trim();
+      if (bg) themeColor.content = bg;
+    }
   }
 
-  let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  try { theme = localStorage.getItem('homepage-theme') || theme; } catch {}
-  setTheme(theme);
-  themeButton.addEventListener('click', () => {
-    setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
-    try { localStorage.setItem('homepage-theme', root.dataset.theme); } catch {}
-  });
+  let initial = root.dataset.theme;
+  if (initial !== 'dark' && initial !== 'light') {
+    initial = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    try { initial = localStorage.getItem('homepage-theme') || initial; } catch {}
+  }
+  syncTheme(initial);
+
+  if (themeButton) {
+    themeButton.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      syncTheme(next);
+      try { localStorage.setItem('homepage-theme', next); } catch {}
+    });
+  }
 })();

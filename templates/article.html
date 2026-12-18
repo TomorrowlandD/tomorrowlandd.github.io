@@ -1,40 +1,25 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
   <head>
     <meta charset="utf-8">
     <meta name="theme-color" content="#F7F6F2">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${title} · xkgc__</title>
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+${theme_init}
     <link rel="stylesheet" href="../base.css">
     <link rel="stylesheet" href="../editorial.css">
     <link rel="stylesheet" href="../article.css">
     <link rel="stylesheet" href="../dark-theme.css">
+    <script defer src="../blog-data.js"></script>
+    <script defer src="../opensource-data.js"></script>
+    <script defer src="../projects-data.js"></script>
     <script defer src="../theme.js"></script>
+    <script defer src="../quick-search.js"></script>
   </head>
-  <body id="top">
+  <body id="top" data-root="../">
     <a class="skip-link" href="#article">跳到文章</a>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a href="../index.html" class="brand" aria-label="xkgc__ 返回主页">
-        <span class="brand-mark" aria-hidden="true">×</span>
-        <span>xkgc__</span>
-      </a>
-
-      <nav class="nav-links" aria-label="主导航">
-        <a class="nav-link" href="../index.html">Home</a>
-        <a class="nav-link" href="../about.html">About</a>
-        <a class="nav-link" href="../publications.html">Publications</a>
-        <a class="nav-link" href="../projects.html">Projects</a>
-        <a class="nav-link" href="../blog.html" aria-current="page">Blog</a>
-        <a class="nav-link" href="../index.html#contact">Contact</a>
-      </nav>
-
-      <div class="topbar-tools">
-        <button type="button" class="tool-btn icon-only theme-toggle" id="theme-toggle-btn" aria-label="切换明暗主题" title="切换明暗主题"></button>
-      </div>
-    </div>
-  </header>
+${header}
     <main class="reading-layout" id="article">
       <div class="reading-content">
         <a class="back-link" href="../blog.html">返回博客</a>
@@ -55,10 +40,8 @@
         </div>
       </aside>
     </main>
-  <footer class="site-footer"><div class="container footer-inner">
-    <span class="mono">© xkgc__</span>
-    <div class="footer-links"><a class="footer-link" href="../index.html">返回主页</a><a class="footer-link" href="#top">返回顶部</a></div>
-  </div></footer>
+${footer}
+${quick_search}
     <script src="../article.js" defer></script>
   </body>
 </html>

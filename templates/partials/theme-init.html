@@ -1,0 +1,7 @@
+  <script>
+    (() => {
+      let t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      try { t = localStorage.getItem('homepage-theme') || t; } catch {}
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>

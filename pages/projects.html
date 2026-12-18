@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="xkgc__ 的项目实践页面：InterviewReplay 面试录音结构化复盘平台。">
+    <meta name="theme-color" content="#F7F6F2">
+    <title>Projects · xkgc__</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+${theme_init}
+    <link rel="stylesheet" href="./base.css">
+    <link rel="stylesheet" href="./editorial.css">
+    <link rel="stylesheet" href="./collection-pages.css">
+    <link rel="stylesheet" href="./dark-theme.css">
+    <script defer src="./blog-data.js"></script>
+    <script defer src="./opensource-data.js"></script>
+    <script defer src="./projects-data.js"></script>
+    <script defer src="./theme.js"></script>
+    <script defer src="./lightbox.js"></script>
+    <script defer src="./projects.js"></script>
+    <script defer src="./quick-search.js"></script>
+  </head>
+  <body id="top" data-root="./">
+    <a class="skip-link" href="#main">跳到主要内容</a>
+${header}
+    <main class="container" id="main">
+      <section class="page-intro" aria-labelledby="page-title">
+        <p class="eyebrow">PRACTICAL WORK</p>
+        <div class="hero-title-row">
+          <h1 class="page-title" id="page-title">项目实践</h1>
+          <span class="page-title-sub serif-italic" lang="en">Projects</span>
+        </div>
+        <p class="page-lead">个人开发的项目与工具。</p>
+      </section>
+
+      <section class="projects-showcase" id="projects-showcase" aria-label="项目列表" hidden></section>
+
+      <section class="placeholder" id="projects-placeholder" aria-labelledby="projects-placeholder-title">
+        <h2 id="projects-placeholder-title">项目内容待更新</h2>
+        <p>之后会在这里整理项目简介、我的工作，以及可访问的代码或演示链接。</p>
+        <a class="back-link" href="./index.html#featured">返回首页的核心成果板块</a>
+      </section>
+    </main>
+
+    <dialog class="media-lightbox" id="media-lightbox" aria-label="项目截图预览">
+      <span class="media-lightbox-counter mono" hidden></span>
+      <div class="media-lightbox-zoom" role="group" aria-label="缩放控制">
+        <button type="button" class="media-lightbox-zoom-out" aria-label="缩小">−</button>
+        <button type="button" class="media-lightbox-zoom-reset mono" aria-label="重置缩放">100%</button>
+        <button type="button" class="media-lightbox-zoom-in" aria-label="放大">+</button>
+      </div>
+      <button type="button" class="media-lightbox-close" autofocus>关闭</button>
+      <button type="button" class="media-lightbox-nav media-lightbox-prev" aria-label="上一张" hidden>‹</button>
+      <img alt="">
+      <button type="button" class="media-lightbox-nav media-lightbox-next" aria-label="下一张" hidden>›</button>
+      <p class="media-lightbox-caption" hidden></p>
+    </dialog>
+${footer}
+${quick_search}
+  </body>
+</html>

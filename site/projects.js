@@ -93,7 +93,31 @@
 
   if (!projects.length) return;
 
-  // 1. 首页入口卡底部一行动态摘要
+  // 1. 首页 Featured Work 项目卡动态填充
+  const homeCard = document.getElementById('project-home-card');
+  if (homeCard) {
+    const primary = projects[0];
+    const statusEl = homeCard.querySelector('[data-project-status]');
+    const titleEl = homeCard.querySelector('[data-project-title]');
+    const summaryEl = homeCard.querySelector('[data-project-summary]');
+    const tagsEl = homeCard.querySelector('[data-project-tags]');
+
+    if (statusEl) {
+      statusEl.textContent = projects.length === 1
+        ? [primary.status, primary.period].filter(Boolean).join(' · ')
+        : `共 ${projects.length} 个项目 · 最新 ${primary.period || primary.status}`;
+    }
+    if (titleEl) titleEl.textContent = primary.title;
+    if (summaryEl && primary.summary) summaryEl.textContent = primary.summary;
+    if (tagsEl && primary.tags.length) {
+      tagsEl.replaceChildren();
+      primary.tags.slice(0, 6).forEach(tag => {
+        tagsEl.append(element('span', 'featured-tag mono', tag));
+      });
+    }
+  }
+
+  // 兼容旧版首页摘要槽位
   if (homeSummary) {
     const statusEl = homeSummary.querySelector('.collection-status');
     if (statusEl) {
@@ -110,17 +134,6 @@
   if (showcase) {
     if (placeholder) placeholder.hidden = true;
     showcase.hidden = false;
-
-    const lightbox = document.getElementById('project-lightbox');
-    const lightboxImg = lightbox ? lightbox.querySelector('img') : null;
-    const lightboxClose = lightbox ? lightbox.querySelector('.hobby-lightbox-close') : null;
-
-    if (lightbox && lightboxClose) {
-      lightboxClose.addEventListener('click', () => lightbox.close());
-      lightbox.addEventListener('click', event => {
-        if (event.target === lightbox) lightbox.close();
-      });
-    }
 
     projects.forEach(project => {
       const card = element('article', 'project-showcase-card');
@@ -176,13 +189,37 @@
         card.append(element('p', 'project-showcase-summary', project.summary));
       }
 
-      // 可选视觉预览区（有图时才渲染，无图时不留空白占位）
+      // 可选视觉预览区（1-2 张双列大图；3+ 张自动切为单行横向胶片条，不撑高卡片）
       if (project.images.length) {
-        const gallery = element('div', 'project-gallery');
+        const isStrip = project.images.length >= 3;
+        const galleryWrap = element('div', isStrip ? 'project-gallery-wrap is-strip' : 'project-gallery-wrap');
+        const gallery = element('div', isStrip ? 'project-gallery project-gallery-strip' : 'project-gallery');
+        gallery.setAttribute('data-lightbox-group', '');
+
+        if (isStrip) {
+          const bar = element('div', 'project-gallery-bar');
+          bar.append(element('span', 'project-gallery-hint mono', `共 ${project.images.length} 张截图 · 左右滑动或点击放大连看`));
+          const nav = element('div', 'project-gallery-nav');
+          const prev = element('button', 'project-gallery-arrow', '‹');
+          prev.type = 'button';
+          prev.setAttribute('aria-label', '向左滚动截图');
+          const next = element('button', 'project-gallery-arrow', '›');
+          next.type = 'button';
+          next.setAttribute('aria-label', '向右滚动截图');
+          prev.addEventListener('click', () => gallery.scrollBy({ left: -360, behavior: 'smooth' }));
+          next.addEventListener('click', () => gallery.scrollBy({ left: 360, behavior: 'smooth' }));
+          nav.append(prev, next);
+          bar.append(nav);
+          galleryWrap.append(bar);
+        }
+
         project.images.forEach(image => {
           const figure = element('figure', 'project-figure');
           const trigger = element('button', 'project-figure-btn');
           trigger.type = 'button';
+          trigger.setAttribute('data-lightbox-trigger', '');
+          if (image.caption) trigger.setAttribute('data-lightbox-caption', image.caption);
+          trigger.setAttribute('aria-haspopup', 'dialog');
           trigger.setAttribute('aria-label', '放大查看：' + image.alt);
 
           const img = element('img');
@@ -191,21 +228,14 @@
           img.loading = 'lazy';
           trigger.append(img);
 
-          if (lightbox && lightboxImg) {
-            trigger.addEventListener('click', () => {
-              lightboxImg.src = image.src;
-              lightboxImg.alt = image.alt;
-              lightbox.showModal();
-            });
-          }
-
           figure.append(trigger);
           if (image.caption) {
             figure.append(element('figcaption', 'project-figure-caption', image.caption));
           }
           gallery.append(figure);
         });
-        card.append(gallery);
+        galleryWrap.append(gallery);
+        card.append(galleryWrap);
       }
 
       // 核心亮点网格
