@@ -241,6 +241,19 @@
   filter: brightness(0.98) contrast(1.0);
 }
 
-[data-theme="dark"] .edu-logo {
-  filter: brightness(0.92);
+[data-theme="dark"] .edu-timeline-section {
+  background: var(--bg-card-soft);
+}
+
+[data-theme="dark"] .edu-node.is-upcoming .edu-dot {
+  background: var(--bg-card-soft);
+}
+
+[data-theme="dark"] .edu-crest {
+  background: #F4F2EC;
+  border-color: var(--border-strong);
+}
+
+[data-theme="dark"] .edu-school-name {
+  color: var(--heading);
 }
