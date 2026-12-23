@@ -333,17 +333,20 @@
     repoHead.append(repoInfo, repoActions);
     overview.append(repoHead, el('p', 'os-repo-tagline', repo.tagline));
 
-    // 仓库规模 + PR 状态统计条
+    // 仓库规模 + PR 状态统计条（待审查为 0 时自动省略，保持简洁）
     const m = repo.metrics;
     const statsGrid = el('div', 'os-stats-grid');
-    [
+    const statItems = [
       { value: m.stars, label: 'GitHub Stars', tone: '' },
       { value: m.forks, label: 'GitHub Forks', tone: '' },
       { value: String(m.totalPrs), label: '累计提交 PR', tone: '' },
       { value: String(m.mergedPrs), label: '已合入 Merged', tone: 'is-merged' },
       { value: String(m.approvedPrs), label: '已批准待合入 Approved', tone: 'is-approved' },
-      { value: String(m.openPrs), label: '待审查 Open', tone: 'is-open' },
-    ].forEach(stat => {
+    ];
+    if (m.openPrs > 0) {
+      statItems.push({ value: String(m.openPrs), label: '待审查 Open', tone: 'is-open' });
+    }
+    statItems.forEach(stat => {
       const cell = el('div', `os-stat-cell ${stat.tone}`.trim());
       cell.append(
         el('strong', 'os-stat-val mono', stat.value),
