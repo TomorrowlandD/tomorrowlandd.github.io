@@ -20,6 +20,52 @@
     return node;
   }
 
+  function formatMetricCount(num) {
+    if (!Number.isFinite(num) || num < 0) return '';
+    if (num >= 1000) return `${(Math.floor(num / 100) / 10).toFixed(1)}k+`;
+    return String(num);
+  }
+
+  // 静默拉取 GitHub 公开 API 实时 Stars/Forks（带 6 小时本地缓存，失败静默保持静态兜底值）
+  const LIVE_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
+  function syncLiveRepoStats(repo, onUpdate) {
+    if (!repo || !/^[^/\s]+\/[^/\s]+$/.test(repo.name)) return;
+    const cacheKey = `os-live-stats:${repo.name}`;
+    try {
+      const raw = localStorage.getItem(cacheKey);
+      if (raw) {
+        const cached = JSON.parse(raw);
+        if (cached && typeof cached.stars === 'number' && typeof cached.forks === 'number'
+            && Date.now() - cached.ts < LIVE_CACHE_TTL_MS) {
+          onUpdate(formatMetricCount(cached.stars), formatMetricCount(cached.forks));
+          return;
+        }
+      }
+    } catch {}
+
+    if (typeof fetch !== 'function' || location.protocol === 'file:') return;
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 4500) : null;
+    fetch(`https://api.github.com/repos/${repo.name}`, {
+      headers: { Accept: 'application/vnd.github+json' },
+      signal: controller ? controller.signal : undefined,
+    })
+      .then(res => (res.ok ? res.json() : null))
+      .then(info => {
+        if (!info || typeof info.stargazers_count !== 'number' || typeof info.forks_count !== 'number') return;
+        try {
+          localStorage.setItem(cacheKey, JSON.stringify({
+            stars: info.stargazers_count,
+            forks: info.forks_count,
+            ts: Date.now(),
+          }));
+        } catch {}
+        onUpdate(formatMetricCount(info.stargazers_count), formatMetricCount(info.forks_count));
+      })
+      .catch(() => {})
+      .finally(() => { if (timer) clearTimeout(timer); });
+  }
+
   // 1. 首页双核成果卡（Featured Work -> Open Source 卡片）动态填充
   const homeCard = document.getElementById('opensource-home-card');
   if (homeCard) {
@@ -37,10 +83,17 @@
     if (titleEl && repos.length > 1) {
       titleEl.textContent = `${primaryRepo.name} 等 ${repos.length} 个开源项目`;
     }
-    if (statsEl) {
+    const renderHomeStats = starsText => {
+      if (!statsEl) return;
       statsEl.textContent = repos.length === 1
-        ? `${primaryRepo.metrics.stars} Stars · ${totalPrs} PRs (${mergedPrs} Merged · ${approvedPrs} Approved)`
+        ? `${starsText} Stars · ${totalPrs} PRs (${mergedPrs} Merged · ${approvedPrs} Approved)`
         : `${repos.length} 个主力仓库 · 累计 ${totalPrs} PRs (${mergedPrs} Merged · ${approvedPrs} Approved)`;
+    };
+    renderHomeStats(primaryRepo.metrics.stars);
+    if (repos.length === 1) {
+      syncLiveRepoStats(primaryRepo, starsText => {
+        if (starsText) renderHomeStats(starsText);
+      });
     }
     if (summaryEl) {
       summaryEl.textContent = primaryRepo.homeSummary;
@@ -337,8 +390,8 @@
     const m = repo.metrics;
     const statsGrid = el('div', 'os-stats-grid');
     const statItems = [
-      { value: m.stars, label: 'GitHub Stars', tone: '' },
-      { value: m.forks, label: 'GitHub Forks', tone: '' },
+      { value: m.stars, label: 'GitHub Stars', tone: '', liveKey: 'stars' },
+      { value: m.forks, label: 'GitHub Forks', tone: '', liveKey: 'forks' },
       { value: String(m.totalPrs), label: '累计提交 PR', tone: '' },
       { value: String(m.mergedPrs), label: '已合入 Merged', tone: 'is-merged' },
       { value: String(m.approvedPrs), label: '已批准待合入 Approved', tone: 'is-approved' },
@@ -346,13 +399,17 @@
     if (m.openPrs > 0) {
       statItems.push({ value: String(m.openPrs), label: '待审查 Open', tone: 'is-open' });
     }
+    const liveNodes = {};
     statItems.forEach(stat => {
       const cell = el('div', `os-stat-cell ${stat.tone}`.trim());
-      cell.append(
-        el('strong', 'os-stat-val mono', stat.value),
-        el('span', 'os-stat-label', stat.label),
-      );
+      const valNode = el('strong', 'os-stat-val mono', stat.value);
+      if (stat.liveKey) liveNodes[stat.liveKey] = valNode;
+      cell.append(valNode, el('span', 'os-stat-label', stat.label));
       statsGrid.append(cell);
+    });
+    syncLiveRepoStats(repo, (starsText, forksText) => {
+      if (starsText && liveNodes.stars) liveNodes.stars.textContent = starsText;
+      if (forksText && liveNodes.forks) liveNodes.forks.textContent = forksText;
     });
     overview.append(statsGrid);
     section.append(overview);
