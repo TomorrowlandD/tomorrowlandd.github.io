@@ -23,8 +23,9 @@
 
 | 目录 | 用途 |
 | --- | --- |
-| [site/](site/) | 正式网站目录，也是 GitHub Pages 的发布内容。手写的 HTML、CSS 和 JS 在这里编辑，保存后刷新即可。博客构建生成的文件另有源文件，见下节。 |
-| `preview/ideas/` | 收集设计想法、参考图和草图。可以按想法分文件夹，构建脚本不会读取这里的素材。 |
+| [pages/](pages/) & [templates/](templates/) | 顶层页面源码、公共页头/页脚/检索壳层（`templates/partials/`）与文章阅读模板。修改页面结构请在这里编辑，再运行构建脚本。 |
+| [site/](site/) | 正式网站目录，也是 GitHub Pages 的发布内容。样式（`*.css`）、脚本与数据（`*.js`）及配图（`figures/`）在这里直接编辑；顶层 `site/*.html`、`site/posts/`、`site/blog-data.js` 与 `site/images/` 均由构建脚本生成，不要直接手改。 |
+| `preview/ideas/` | 收集设计想法、参考图和草图（除说明文档外已由 Git 忽略）。可以按想法分文件夹，构建脚本不会读取这里的素材。 |
 | `preview/posts/` | 放本地测试文章，格式与正式文章相同。预览构建会同时读取正式文章和测试文章。 |
 | `preview/overrides/` | 放要试用的页面、样式或数据文件。按站点里的相对路径组织，例如 `preview/overrides/blog.css` 会覆盖预览版的 `blog.css`。 |
 | `preview/output/` | 生成的预览网站，已被 Git 忽略。打开其中的 `index.html` 或 `blog.html` 看效果。需要保留的试改写在源文件里，重新构建会覆盖对应的生成文件。 |
@@ -37,27 +38,27 @@
 
 首次安装[构建依赖](requirements.txt)：
 
-```powershell
+```bash
 python -m pip install -r requirements.txt
 ```
 
-首次预览，以及修改文章、文章图片、阅读页模板或系列顺序后，生成正式站点的博客内容：
+首次预览，以及修改页面源码、模板、样式/脚本、文章或系列顺序后，运行正式构建：
 
-```powershell
+```bash
 python scripts/build.py
 ```
 
-构建写入 `site/posts/` 和 `site/blog-data.js`，并将 `content/images/` 中的图片复制到 `site/images/`。这些生成文件由 Git 忽略。删除原稿、更改 slug 或将文章转回草稿后，构建会清理失效的文章 HTML。
+构建会从 `pages/*.html` 和 `templates/partials/` 渲染顶层 `site/*.html`，写入 `site/posts/` 和 `site/blog-data.js`，将 `content/images/` 复制到 `site/images/`，并为静态资源链接自动追加 `?v=<hash>` 缓存标记。其中 `site/posts/`、`site/blog-data.js` 和 `site/images/` 由 Git 忽略；删除原稿、更改 slug 或将文章转回草稿后，构建会清理失效的文章 HTML。
 
 双击[首页](site/index.html)或[博客页](site/blog.html)即可浏览。要验证分页网址、刷新或浏览器前进后退，可启动静态服务器，再打开[本地首页](http://127.0.0.1:9000/)。结束时按 Ctrl+C 停止服务。
 
-```powershell
+```bash
 python -m http.server 9000 --bind 127.0.0.1 --directory site
 ```
 
 需要检查全站导航时，在构建后运行[导航检查脚本](scripts/test-navigation.py)。它使用本机 Chrome 和额外的 Python 包 `websocket-client`，可用环境变量 `CHROME_PATH` 指定浏览器路径。
 
-```powershell
+```bash
 python -m pip install websocket-client
 python scripts/test-navigation.py
 ```

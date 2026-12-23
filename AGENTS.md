@@ -44,7 +44,7 @@
 
   * **公共壳层**：所有顶层页面（`pages/*.html`）与文章模板（`templates/article.html`）共用 `templates/partials/{theme-init,header,footer,quick-search}.html`，由 `scripts/build.py` 拼装并追加 `?v=hash`（跳过 `site/demos/`）。全站统一 6 项导航（`Open Source`、`Projects`、`Blog`、`Publications`、`About`、`Contact`），左上角 `xk_ xkgc__` 回首页。修改任何页面、样式、脚本或数据后须运行 `python scripts/build.py`。
 
-  * **Open Source（`site/opensource-data.js` + `site/opensource.js`）**：主力项目放 `repositories[]`（新增第 2+ 个项目时自动渲染顶部项目切换胶囊并更新首页汇总卡；PR 卡片省略 `visual` 即不显示图解区），零散社区 PR 放 `miscPrs[]`（自动渲染底部紧凑列表）。`status` 严格区分 `merged` / `approved` / `open`，对外文案不使用内部评级词（如“S 级”），不将 `approved` 表述为已合入。
+  * **Open Source（`site/opensource-data.js` + `site/opensource.js`）**：主力项目放 `repositories[]`（新增第 2+ 个项目时自动渲染顶部项目切换胶囊并更新首页汇总卡；PR 卡片省略 `visual` 即不显示图解区；`opensource.js` 支持带 6h `localStorage` 缓存的 GitHub Stars/Forks 实时同步并回退至静态值），零散社区 PR 放 `miscPrs[]`（自动渲染底部紧凑列表）。`status` 严格区分 `merged` / `approved` / `open`，对外文案不使用内部评级词（如“S 级”），不将 `approved` 表述为已合入。
 
   * **Projects / Publications**：分别由 `site/projects-data.js`、`site/publications-data.js` 驱动首页与独立页；图片放大统一使用 `site/lightbox.js`（触发按钮加 `data-lightbox-trigger`）；全局 `Ctrl K` 检索由 `site/quick-search.js` 驱动（使用 `#quick-search-input`，避免与 `blog.html` 的 `#search-input` 冲突）。
 
@@ -60,18 +60,18 @@
 
 * 修改文章、图片、模板或构建脚本后，必须运行正式构建：
 
-  ```powershell
+  ```bash
   python scripts/build.py
   ```
 
 * 修改 `preview/` 测试素材或覆盖文件后，运行预览构建（测试分页可追加 `--preview-posts 75`）：
 
-  ```powershell
+  ```bash
   python scripts/build.py --preview
   ```
 
 * 修改页面结构、链接或路由后，运行全站导航检查（需本机 Chrome 和 `websocket-client`，可用 `CHROME_PATH` 指定浏览器）：
 
-  ```powershell
+  ```bash
   python scripts/test-navigation.py
   ```

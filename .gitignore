@@ -11,6 +11,8 @@ node_modules/
 /site/blog-data.js
 /site/images/
 /preview/output/
+/preview/ideas/*
+!/preview/ideas/README.md
 __pycache__/
 *.pyc
 
