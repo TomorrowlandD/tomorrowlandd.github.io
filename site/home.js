@@ -785,7 +785,7 @@
   else osCard.appendChild(schedLab);
 
   /* ========================================================================
-     6. 卡片 5：InterviewReplay · 双图交互叠牌 + 迷你音文波形（2×2）
+     6. 卡片 5：InterviewReplay · 四图交互叠牌 + 迷你音文波形（2×2）
      ======================================================================== */
   projCard.classList.add('lab-project-card');
 
@@ -800,6 +800,8 @@
   const PROJ_SHOTS = [
     { src: './figures/interview-replay-summary.jpg', label: '01 智能摘要 · 章节时间轴与核心考点' },
     { src: './figures/interview-replay-detail.jpg', label: '02 问答复盘 · 音文三向锚点联动' },
+    { src: './figures/interview-replay-list.jpg', label: '03 档案列表 · 求职与推免多场景管理' },
+    { src: './figures/interview-replay-create.jpg', label: '04 快捷建档 · 求职 / 学院面 / 导师面模板' },
   ];
   let activeShot = 0;
 
@@ -810,7 +812,8 @@
   deckStage.setAttribute('aria-label', '点击切换 InterviewReplay 界面预览图');
 
   const deckFrames = PROJ_SHOTS.map((shot, idx) => {
-    const frame = el('span', `project-deck-frame ${idx === 0 ? 'is-front' : 'is-back'}`);
+    const stateClass = idx === 0 ? 'is-front' : idx === 1 ? 'is-back' : 'is-hidden';
+    const frame = el('span', `project-deck-frame ${stateClass}`);
     const img = document.createElement('img');
     img.src = shot.src;
     img.alt = shot.label;
@@ -823,7 +826,7 @@
 
   const deckMeta = el('div', 'project-deck-meta');
   const deckCaption = el('span', 'project-deck-caption mono', PROJ_SHOTS[0].label);
-  const deckHint = el('span', 'project-deck-hint mono', '点击切图 ↻');
+  const deckHint = el('span', 'project-deck-hint mono', `点击切图 1/${PROJ_SHOTS.length} ↻`);
   deckMeta.append(deckCaption, deckHint);
 
   deckWrap.append(deckStage, deckMeta);
@@ -831,11 +834,14 @@
   let wavePulseTimer = 0;
   function swapProjectShot() {
     activeShot = (activeShot + 1) % PROJ_SHOTS.length;
+    const nextShot = (activeShot + 1) % PROJ_SHOTS.length;
     deckFrames.forEach((frame, idx) => {
       frame.classList.toggle('is-front', idx === activeShot);
-      frame.classList.toggle('is-back', idx !== activeShot);
+      frame.classList.toggle('is-back', idx === nextShot);
+      frame.classList.toggle('is-hidden', idx !== activeShot && idx !== nextShot);
     });
     deckCaption.textContent = PROJ_SHOTS[activeShot].label;
+    deckHint.textContent = `点击切图 ${activeShot + 1}/${PROJ_SHOTS.length} ↻`;
     projCard.classList.add('is-wave-active');
     clearTimeout(wavePulseTimer);
     wavePulseTimer = setTimeout(() => projCard.classList.remove('is-wave-active'), 1100);

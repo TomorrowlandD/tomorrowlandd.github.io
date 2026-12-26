@@ -2052,15 +2052,22 @@ body.is-lab-bench .container {
 }
 
 .project-deck-frame.is-front {
-  z-index: 2;
+  z-index: 3;
   opacity: 1;
   transform: translate(0, 0) rotate(-0.6deg) scale(1);
 }
 
 .project-deck-frame.is-back {
-  z-index: 1;
+  z-index: 2;
   opacity: 0.72;
   transform: translate(12px, -9px) rotate(1.8deg) scale(0.965);
+}
+
+.project-deck-frame.is-hidden {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(18px, -14px) rotate(3deg) scale(0.93);
 }
 
 .project-deck-stage:hover .project-deck-frame.is-front {
