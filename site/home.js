@@ -798,8 +798,8 @@
   if (projTop) projTop.appendChild(waveBadge);
 
   const PROJ_SHOTS = [
-    { src: './figures/interview-replay-summary.png', label: '01 智能摘要 · 章节时间轴与核心考点' },
-    { src: './figures/interview-replay-detail.png', label: '02 问答复盘 · 音文三向锚点联动' },
+    { src: './figures/interview-replay-summary.jpg', label: '01 智能摘要 · 章节时间轴与核心考点' },
+    { src: './figures/interview-replay-detail.jpg', label: '02 问答复盘 · 音文三向锚点联动' },
   ];
   let activeShot = 0;
 

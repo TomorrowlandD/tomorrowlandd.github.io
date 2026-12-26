@@ -33,5 +33,5 @@ python3 scripts/build.py && git status --short
 
 ### 更新前核对清单
 1. 确认 `site/demos/interview-replay/index.html` 中的资源路径为相对路径 `./assets/...`（而不是 `/assets/...`）。
-2. 如 `InterviewReplay` 界面有较大视觉改版，可同步更新 `site/figures/interview-replay-detail.png` 与 `site/figures/interview-replay-summary.png`。
+2. 如 `InterviewReplay` 界面有较大视觉改版，可同步更新 `site/figures/interview-replay-{detail,summary,list,create}.jpg`。
 3. 如未来为 `InterviewReplay` 启用独立 GitHub Pages，可将 `site/projects-data.js` 中的 `在线 Demo` 链接改回外链并删除 `site/demos/interview-replay/` 目录。

@@ -54,14 +54,24 @@ window.PROJECTS_DATA = {
       ],
       images: [
         {
-          src: './figures/interview-replay-detail.png',
+          src: './figures/interview-replay-detail.jpg',
           alt: '面试复盘详情页（问答复盘与音文联动）',
           caption: '问答复盘 · 推免面试与音文三向联动',
         },
         {
-          src: './figures/interview-replay-summary.png',
+          src: './figures/interview-replay-summary.jpg',
           alt: '面试复盘详情页（智能摘要）',
           caption: '智能摘要 · 动态章节、核心考点与复习线索',
+        },
+        {
+          src: './figures/interview-replay-list.jpg',
+          alt: '面试档案列表页（多场景筛选与分页管理）',
+          caption: '档案列表 · 求职 / 推免多场景筛选与批量管理',
+        },
+        {
+          src: './figures/interview-replay-create.jpg',
+          alt: '三场景快捷新建面试弹窗',
+          caption: '快捷建档 · 技术求职、推免学院面与导师面模板',
         },
       ],
       url: './projects.html',
